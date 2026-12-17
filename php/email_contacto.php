@@ -1,39 +1,78 @@
 <?php
-if(isset($_POST['email'])) {
+header('Content-Type: application/json; charset=utf-8');
 
-$first_name= ucwords ($_POST['first_name']);
-$mail= strtolower ($_POST['mail']);
-$phone= $_POST['phone'];
-$comment= ucwords ($_POST['comment']);
-
-$domain = $_SERVER["HTTP_HOST"]; 
-$email_origen  = "" .$mail. ""; 
-$email_copia   = "lelifanz@gmail.com"; 
-$email_destino = "lelifanz@gmail.com";   
-
-$asunto  = "Contacto de la Web"; 
-
-$mensaje = '<div style="color:#666; margin:5% auto;-webkit-box-shadow: 0 0 5px #24607f;-moz-box-shadow: 0 0 5px #24607f;-o-box-shadow: 0 0 5px #24607f;box-shadow: 0 0 5px #24607f;border:1px solid #d6d2d2;border-radius:5px;padding:10px;width:90%;heigth:300px;">
-
-Nombre:		' . $first_name . '<br/>
-Email:  	' . $mail . '<br/>
-Telefono:	' . $phone . '<br/>
-Mensaje:	' . $comment . '<br/>
-			</div>';
-
-	$formato          = "html"; 
-	
-	//*****************************************************************// 
-	$headers .= "From: {LF=Vitae} <$email_origen>\r\n".
-	$headers .= "MIME-Version: 1.0 \r\n"; 
-	$headers .= "Return-Path:$email_origen\r\n"; 
-  $headers .= "X-Sender: $email_origen \r\n"; 
-  $headers .= "X-Priority: 1 \r\n"; 
-	$headers .= "Content-Transfer-Encoding: 7bit \r\n"; 
-	$headers .= "Content-Type: text/html; charset=iso-8859-1 \r\n";
-	'X-Mailer: PHP/' . phpversion();
-
-	@mail($email_destino,$asunto,$mensaje,$headers);
-//*****************************************************************// 
+function respond($status, $message)
+{
+    http_response_code($status);
+    echo json_encode(['message' => $message], JSON_UNESCAPED_UNICODE);
+    exit;
 }
-?>
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST');
+    respond(405, 'Método no permitido.');
+}
+
+foreach (['first_name', 'mail', 'phone', 'country', 'comment'] as $field) {
+    if (!isset($_POST[$field]) || !is_string($_POST[$field])) {
+        respond(422, 'Completa todos los campos del formulario.');
+    }
+}
+
+$firstName = trim($_POST['first_name']);
+$email = trim($_POST['mail']);
+$phone = trim($_POST['phone']);
+$country = trim($_POST['country']);
+$comment = trim($_POST['comment']);
+
+if (
+    mb_strlen($firstName, 'UTF-8') < 2 ||
+    mb_strlen($firstName, 'UTF-8') > 40 ||
+    !preg_match("/^[\p{L}\p{M}][\p{L}\p{M} .'-]*$/u", $firstName)
+) {
+    respond(422, 'Ingresa un nombre válido.');
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254) {
+    respond(422, 'Ingresa un email válido.');
+}
+
+$phoneDigits = preg_replace('/\D/', '', $phone);
+if (
+    !preg_match('/^[+0-9(). -]{7,20}$/', $phone) ||
+    strlen($phoneDigits) < 7 ||
+    strlen($phoneDigits) > 15
+) {
+    respond(422, 'Ingresa un teléfono válido.');
+}
+
+if ($country === '' || mb_strlen($country, 'UTF-8') > 60) {
+    respond(422, 'Selecciona un país.');
+}
+
+if (mb_strlen($comment, 'UTF-8') < 10 || mb_strlen($comment, 'UTF-8') > 1000) {
+    respond(422, 'El mensaje debe tener entre 10 y 1000 caracteres.');
+}
+
+$escape = static function ($value) {
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+};
+
+$message = '<p><strong>Nombre:</strong> ' . $escape($firstName) . '</p>'
+    . '<p><strong>Email:</strong> ' . $escape($email) . '</p>'
+    . '<p><strong>Teléfono:</strong> ' . $escape($phone) . '</p>'
+    . '<p><strong>País:</strong> ' . $escape($country) . '</p>'
+    . '<p><strong>Mensaje:</strong><br>' . nl2br($escape($comment), false) . '</p>';
+
+$headers = [
+    'From: LF Vitae <lelifanz@gmail.com>',
+    'Reply-To: ' . $email,
+    'MIME-Version: 1.0',
+    'Content-Type: text/html; charset=UTF-8',
+];
+
+if (!mail('lelifanz@gmail.com', 'Contacto desde LF Vitae', $message, implode("\r\n", $headers))) {
+    respond(500, 'No se pudo enviar el mensaje. Inténtalo nuevamente más tarde.');
+}
+
+respond(200, 'Tu mensaje se envió correctamente.');

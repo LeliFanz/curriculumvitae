@@ -203,54 +203,15 @@ function cargarPais() {
 cargarPais();
 
 //Función para agregar opciones a un <select>.
-function addOptions(domElement, array) {
-  let pais = document.getElementById("pais");
-  let selector = document.getElementsByName(domElement)[0];
-  for (pais in array) {
+function addOptions(selectId, countries) {
+  const selector = document.getElementById(selectId);
+  countries.forEach((country) => {
     var opcion = document.createElement("option");
-    opcion.text = array[pais];
-    // Añadimos un value a los option para hacer mas facil escoger los pueblos
-    opcion.value = array[pais].toLowerCase();
+    opcion.textContent = country;
+    opcion.value = country.toLowerCase();
     selector.add(opcion);
-  }
+  });
 }
-
-// ============== ENVIANDO EMAIL ===========
-function loadContact() {
-  var xhttp = new XMLHttpRequest();
-  xhttp.open("POST", "php/email_contacto.php", true);
-  xhttp.onreadystatechange = function () {
-      if (xhttp.readyState == 4 && xhttp.status == 200) { 
-        $respuesta.textContent = "Tu mensaje se envío correctamente";
-        $respuesta.classList.add("repuesta_ok");
-//        $btnEnviar.value = "Enviado";
-//        $btnEnviar.disabled = true;
-
-/*         $("#exito_cont").show();
-        $("#error_cont").hide();
-        $("#validate_error").hide();
- */      } else {
-        $respuesta.textContent = "No se pudo enviar el mensaje, intentalo nuevamente";
-        $respuesta.classList.add("repuesta_error");
-/*         $("#exito_cont").hide();
-        $("#error_cont").show();
-        $("#validate_error").hide();
- */      }
-  };
-  xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-  xhttp.send(
-    "first_name=" +
-      $nombre +
-      "&mail=" +
-      $email +
-      "&phone=" +
-      $telefono +
-      "&comment=" +
-      $mensaje +
-      ""
-  );
-}
-// ============== ENVIANDO EMAIL ===== FIN =====
 
 // ====== COMIENZA EL TIPEO DE CONTACTO ======
 let contactoType = document.querySelector(".contactos h1");
@@ -261,7 +222,6 @@ window.addEventListener("scroll", () => {
   if (distancia < altura) {
     contactoType.classList.add("heading");
     contactoType.textContent = "contacto";
-    focus();
   } else {
     contactoType.classList.remove("heading");
     contactoType.textContent = "";

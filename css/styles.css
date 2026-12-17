@@ -461,6 +461,7 @@ PÁGINA DE CONTACTO
   inset: 0;
   display: grid;
   place-items: center;
+  pointer-events: none;
 }
 
 .contactos h1 {
@@ -526,10 +527,34 @@ Animacion escribiendo a maquina - FIN
 }
 
 .contactos form .inputcaja input:focus ~ label,
-.contactos form .inputcaja textarea:focus ~ label {
+.contactos form .inputcaja textarea:focus ~ label,
+.contactos form .inputcaja input:not(:placeholder-shown) ~ label,
+.contactos form .inputcaja textarea:not(:placeholder-shown) ~ label {
   top: -0.5rem;
   font-size: 1.5rem;
   color: var(--limon);
+}
+
+.contactos form .inputcaja input:focus,
+.contactos form .inputcaja textarea:focus,
+.contactos form .selectcaja select:focus {
+  border-bottom: 0.2rem solid var(--limon);
+}
+
+.contactos form .inputcaja label {
+  pointer-events: none;
+}
+
+.contactos form .botones button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+.respuesta {
+  min-height: 2rem;
+  margin-top: 1rem;
+  font-size: 1.5rem;
 }
 
 .selectcaja select {
@@ -554,12 +579,12 @@ Animacion escribiendo a maquina - FIN
   justify-content: space-between;
 }
 
-.repuesta_error{
+.respuesta_error {
   font-size: 1.5rem;
   color: red;
 }
 
-.repuesta_ok{
+.respuesta_ok {
   font-size: 1.5rem;
-  color: var(--limon);
+  color: var(--verde);
 }
