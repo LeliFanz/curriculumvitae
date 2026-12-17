@@ -26,9 +26,9 @@ contactForm.addEventListener("submit", async (event) => {
       throw new Error(result.message || "No se pudo enviar el mensaje.");
     }
 
+    contactForm.reset();
     responseMessage.textContent = result.message;
     responseMessage.classList.add("respuesta_ok");
-    contactForm.reset();
   } catch (error) {
     responseMessage.textContent =
       error.message || "No se pudo conectar. Inténtalo nuevamente.";

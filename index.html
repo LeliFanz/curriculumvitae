@@ -131,7 +131,7 @@
         </div>
         <div class="inputcaja">
           <input class="inputVarios" id="telefono" name="phone" type="tel"
-          minlength="7" maxlength="20" pattern="[+0-9(). -]{7,20}"
+          minlength="7" maxlength="20" pattern="[0-9\u002B\u0028\u0029.\u0020\u002D]{7,20}"
           autocomplete="tel" required placeholder=" " />
           <label for="telefono">telefono</label>
         </div>
@@ -146,7 +146,7 @@
           <label for="mensaje">mensaje</label>
         </div>
         <div class="botones">
-        <button class="btn" type="reset" id="reset">Reset
+        <button class="btn" type="reset" id="limpiar">Reset
         </button>
         <button class="btn posicion_btn" type="submit" id="enviar">Enviar
         </button>
