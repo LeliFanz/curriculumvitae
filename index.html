@@ -45,7 +45,7 @@
   <section class="acerca" id="acerca">
     <div class="columna">
       <div class="image">
-        <img src="images/leli_foto.png" />
+        <img src="images/leli_foto.png" alt="Foto de Leandro Fanzini" />
       </div>
 
       <div class="content">
@@ -115,34 +115,35 @@
     </section>
     <!--  PÁGINA DE APTITUDES - FIN -->
 
-
     <!--  PÁGINA DE CONTACTOS  -->
     <section class="contactos" id="contacto">
-      <form name="contacto" method="POST">
+      <form name="contacto" method="POST" action="php/email_contacto.php">
         <h1></h1>
         <div class="inputcaja">
-          <input class="inputVarios" id="0" type="text"
-          minlength="5" maxlength="30"/>
-          <label name="nombre">nombre</label>
+          <input class="inputVarios" id="nombre" name="first_name" type="text"
+          minlength="2" maxlength="40" autocomplete="name" required placeholder=" " />
+          <label for="nombre">nombre</label>
         </div>
         <div class="inputcaja">
-          <input class="inputVarios" id="1" type="text" minlength="8" maxlength="30" disabled="true"/>
-          <label name="email">email</label>
+          <input class="inputVarios" id="email" name="mail" type="email" maxlength="254"
+          autocomplete="email" required placeholder=" " />
+          <label for="email">email</label>
         </div>
         <div class="inputcaja">
-          <input class="inputVarios" id="2" type="text" minlength="8" maxlength="15" disabled="true"/>
-          <label name="telefono">telefono</label>
+          <input class="inputVarios" id="telefono" name="phone" type="tel"
+          minlength="7" maxlength="20" pattern="[+0-9(). -]{7,20}"
+          autocomplete="tel" required placeholder=" " />
+          <label for="telefono">telefono</label>
         </div>
         <div class="selectcaja">
-          <select name="pais" id="pais" disabled="true">
-          <!-- Hay que terminar los options -->
-          <!-- Eliminado de value la llamada a la función, si eso funciona lo desconocía, y aunque lo haga es totalmente innecesario, lo correcto es usar el evento onchange -->
+          <select name="country" id="pais" required>
             <option value="">Seleccione un País...</option>
           </select>
         </div>
         <div class="inputcaja">
-          <textarea class="inputVarios" name="mensaje" id="mensaje" cols="30" rows="10" maxlength="1000" disabled="true" ></textarea>
-          <label name="mensaje">mensaje</label>
+          <textarea class="inputVarios" name="comment" id="mensaje" cols="30" rows="10"
+          minlength="10" maxlength="1000" required placeholder=" "></textarea>
+          <label for="mensaje">mensaje</label>
         </div>
         <div class="botones">
         <button class="btn" type="reset" id="reset">Reset
@@ -150,10 +151,10 @@
         <button class="btn posicion_btn" type="submit" id="enviar">Enviar
         </button>
         </div>
-          <label class="respuesta"></label>
+          <p class="respuesta" role="status" aria-live="polite"></p>
       </form>
       <div class="whatsApp">
-        <a target="_blank" href="https://api.whatsapp.com/send?phone=34666919247&text=Hola Leandro">
+        <a target="_blank" rel="noopener noreferrer" href="https://api.whatsapp.com/send?phone=34666919247&text=Hola Leandro">
           <img src="images/WhatsApp.png" alt="WhatsApp">
         </a>
       </div>
