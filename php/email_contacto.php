@@ -1,4 +1,10 @@
 <?php
+$allowedOrigin = 'https://lelifanz.github.io';
+if (($_SERVER['HTTP_ORIGIN'] ?? '') === $allowedOrigin) {
+    header('Access-Control-Allow-Origin: ' . $allowedOrigin);
+    header('Vary: Origin');
+}
+
 header('Content-Type: application/json; charset=utf-8');
 
 function respond($status, $message)

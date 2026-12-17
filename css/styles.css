@@ -300,10 +300,24 @@ GRAFICOS
 	color: var(--dos);
 }
 
+.react {
+	--uno: #61DAFB;
+	--dos: #20232A;
+	--percentage: 80;
+	color: var(--uno);
+}
+
+.typescript {
+  --uno: #3178C6;
+  --dos: #275A9C;
+  --percentage: 80;
+  color: var(--dos);
+}
+
 .php {
 	--uno: #8993be;
 	--dos: #232531;
-	--percentage: 80;
+	--percentage: 70;
 	color: var(--uno);
 }
 
@@ -385,6 +399,14 @@ GRAFICOS
 	content: "JavaScript";
 }
 
+.react::before {
+	content: "React";
+}
+
+.typescript::before {
+	content: "TypeScript";
+}
+
 .php::before {
 	content: "PHP";
 }
@@ -406,11 +428,19 @@ GRAFICOS
 }
 
 .css::after {
-	content: "70%";
+	content: "80%";
 }
 
 .js::after {
 	content: "80%";
+}
+
+.react::after {
+	content: "75%";
+}
+
+.typescript::after {
+	content: "75%";
 }
 
 .php::after {
